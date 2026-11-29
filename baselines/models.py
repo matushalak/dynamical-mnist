@@ -103,8 +103,21 @@ def _mamba(params, x):
     return x + _linear(params["out"], mixed)
 
 
-def _backbone(params, sequence):
+def _backbone(params, sequence, task_onehot=None):
     hidden = _linear(params["embedding"], sequence)
+    if "task" in params:
+        if task_onehot is None:
+            raise ValueError("this model requires task_onehot with shape [batch, num_tasks]")
+        task_onehot = jnp.asarray(task_onehot, dtype=hidden.dtype)
+        if task_onehot.shape != (sequence.shape[0], params["task"]["embedding"].shape[0]):
+            raise ValueError("task_onehot must have shape [batch, num_tasks]")
+        task = params["task"]
+        embedded = task_onehot @ task["embedding"]
+        encoded = _linear(task["encoder_out"], jax.nn.gelu(
+            _linear(task["encoder_in"], embedded)))
+        hidden = hidden + encoded[:, None, :]
+    elif task_onehot is not None:
+        raise ValueError("initialize with num_tasks > 0 to supply task_onehot")
     family = next(iter(params["blocks"]))
     if family == "transformer":
         hidden = hidden + _positions(hidden.shape[1], hidden.shape[2])[None]
@@ -119,18 +132,28 @@ def _backbone(params, sequence):
     return _norm(params["norm"], hidden)
 
 
-def init_model(key, architecture="mlp", channels=1, width=32, layers=2, latent_dim=32):
+def init_model(key, architecture="mlp", channels=1, width=32, layers=2, latent_dim=32,
+               num_tasks=0, task_embedding_dim=16):
     """Identical CNN architecture/initialization across dynamics families.
 
     The MLP uses the last four representations, flattened into a causal window.
     CNN weights are independent of dynamics initialization and architecture.
+    Optional one-hot system IDs [B, num_tasks] pass through a learned embedding
+    table and a two-layer GELU task encoder before entering only the dynamics
+    backbone, broadcast at every time step. The image encoder must learn the
+    digit-dependent observation view. Task IDs must use the same order in data,
+    training and evaluation; unseen digit-task combinations can be held out.
+    This conditioning does not enforce a rotation-equivariant representation.
     """
     if architecture not in ARCHITECTURES:
         raise ValueError(f"architecture must be one of {ARCHITECTURES}")
     for name, value in (("channels", channels), ("width", width),
-                        ("layers", layers), ("latent_dim", latent_dim)):
+                        ("layers", layers), ("latent_dim", latent_dim),
+                        ("task_embedding_dim", task_embedding_dim)):
         if isinstance(value, bool) or not isinstance(value, Integral) or value < 1:
             raise ValueError(f"{name} must be a positive integer")
+    if isinstance(num_tasks, bool) or not isinstance(num_tasks, Integral) or num_tasks < 0:
+        raise ValueError("num_tasks must be a nonnegative integer")
     if width % 4:
         raise ValueError("width must be divisible by 4")
 
@@ -187,8 +210,14 @@ def init_model(key, architecture="mlp", channels=1, width=32, layers=2, latent_d
                "conv1": conv(16, 16), "conv2": conv(16, 8), "out": conv(8, channels)}
     decoder["out"]["b"] = jnp.full(channels, -2., dtype=jnp.float32)
     predictor = backbone(latent_dim * 4 if architecture == "mlp" else latent_dim)
-    return {"encoder": encoder, "decoder": decoder, "predictor": predictor,
-            "next": dense(width, latent_dim, .1)}
+    params = {"encoder": encoder, "decoder": decoder, "predictor": predictor,
+              "next": dense(width, latent_dim, .1)}
+    if num_tasks:
+        predictor["task"] = {
+            "embedding": normal((num_tasks, task_embedding_dim), .02),
+            "encoder_in": dense(task_embedding_dim, width),
+            "encoder_out": dense(width, width)}
+    return params
 
 
 def _conv(params, x, stride=1):
@@ -209,15 +238,15 @@ def encode(params, images):
     return _linear(encoder["out"], x.reshape(batch, time, -1))
 
 
-def predict(params, latent_history):
-    """For every input time t, return predicted z_(t+1) using z_<=t only."""
+def predict(params, latent_history, task_onehot=None):
+    """Predict z_(t+1) using z_<=t and optional one-hot system IDs [B,num_tasks]."""
     inputs = latent_history
     if "mlp" in params["predictor"]["blocks"]:
         padded = jnp.pad(inputs, ((0, 0), (3, 0), (0, 0)))
         inputs = jnp.concatenate([padded[:, lag:lag + inputs.shape[1]]
                                   for lag in range(4)], axis=-1)
     return latent_history + .1 * _linear(params["next"],
-                                       _backbone(params["predictor"], inputs))
+                                       _backbone(params["predictor"], inputs, task_onehot))
 
 
 def decode(params, z):
@@ -232,26 +261,26 @@ def decode(params, z):
     return x.reshape(batch, time, 28, 28, -1).transpose(0, 1, 4, 2, 3)
 
 
-def loss(params, images, key=None):
+def loss(params, images, key=None, task_onehot=None):
     """Legacy one-step objective, retained for compatibility.
 
     The benchmark and notebook train with autoregressive_loss instead.
 
     Deterministic model; key is accepted for training-loop compatibility.
-    Only image observations are used, never labels or generator states.
+    Optional task vectors condition dynamics; digit labels/states are not used.
     """
     if images.shape[1] < 2:
         raise ValueError("training needs at least two frames")
     z = encode(params, images)
-    predicted = predict(params, z[:, :-1])
+    predicted = predict(params, z[:, :-1], task_onehot)
     recon = jnp.mean((decode(params, z) - images) ** 2)
     future = jnp.mean((decode(params, predicted) - images[:, 1:]) ** 2)
     consistency = jnp.mean((predicted - jax.lax.stop_gradient(z[:, 1:])) ** 2)
     return recon + future + .05 * consistency
 
 
-def rollout_latents(params, context, horizon):
-    """Autoregress only in representation space; no future observations."""
+def rollout_latents(params, context, horizon, task_onehot=None):
+    """Autoregress in representation space, holding each sample's task ID fixed."""
     if isinstance(horizon, bool) or not isinstance(horizon, Integral) or horizon < 1:
         raise ValueError("horizon must be a positive integer")
     if context.shape[1] < 1:
@@ -260,25 +289,26 @@ def rollout_latents(params, context, horizon):
     buffer = jnp.pad(context, ((0, 0), (0, horizon), (0, 0)))
 
     def step(index, history):
-        prediction = predict(params, history)[:, length + index - 1]
+        prediction = predict(params, history, task_onehot)[:, length + index - 1]
         return history.at[:, length + index].set(prediction)
 
     buffer = jax.lax.fori_loop(0, horizon, step, buffer)
     return buffer[:, length:]
 
 
-def rollout(params, context, horizon):
+def rollout(params, context, horizon, task_onehot=None):
     """Encode context once and predict autonomously. Returns (images, latents).
 
     The caller supplies only observed context, never ground-truth future frames.
     The padded buffer has fixed shape for JIT; causal backbones cannot read its
     future positions. This simple reference recomputes history at each step.
     """
-    latent = rollout_latents(params, encode(params, context), horizon)
+    latent = rollout_latents(params, encode(params, context), horizon, task_onehot)
     return decode(params, latent), latent
 
 
-def autoregressive_loss(params, context, targets, reconstruction_weight=1.0):
+def autoregressive_loss(params, context, targets, reconstruction_weight=1.0,
+                        task_onehot=None):
     """Joint pixel loss with gradients through the complete autonomous rollout.
 
     Targets are used only to score predicted pixels. The encoder sees context
@@ -291,7 +321,7 @@ def autoregressive_loss(params, context, targets, reconstruction_weight=1.0):
             or context.shape[2:] != targets.shape[2:]):
         raise ValueError("context and targets need matching nonempty frame batches")
     observed = encode(params, context)
-    predicted = rollout_latents(params, observed, targets.shape[1])
+    predicted = rollout_latents(params, observed, targets.shape[1], task_onehot)
     rendered = decode(params, jnp.concatenate((observed, predicted), axis=1))
     reconstruction = jnp.mean((rendered[:, :context.shape[1]] - context) ** 2)
     forecast = jnp.mean((rendered[:, context.shape[1]:] - targets) ** 2)

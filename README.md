@@ -116,6 +116,15 @@ so each new pass repaints the path. Playback loops restart the sequence.
 
 <!-- baseline-results:end -->
 
+## Work in progress
+> **Task-conditioned dynamics.** Digit identity can set the
+> observation orientation while a separate one-hot dynamical-system ID passes
+> through a learned embedding layer and small task encoder directly into the
+> MLP, Transformer, or Mamba latent dynamics model. Training and autonomous rollout support
+> this option; [the example](examples/task_conditioning.py) holds out digit–task
+> combinations to study generalization.
+
+
 ## License and citation
 
 [MIT](LICENSE). Cite **Matúš Halák (2026), dynamical-mnist**:
