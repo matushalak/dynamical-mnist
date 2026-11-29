@@ -1,0 +1,9 @@
+include LICENSE README.md CITATION.cff
+include CITATION.bib
+recursive-include examples *.ipynb
+recursive-include scripts *.py *.json
+recursive-include docs *.gif *.png *.svg *.pdf *.md *.json *.py
+recursive-include tests *.py
+recursive-include baselines *.py *.md *.txt *.json *.zip
+prune experiments
+global-exclude __pycache__ *.py[cod] .DS_Store

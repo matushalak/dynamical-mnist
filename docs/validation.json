@@ -1,0 +1,535 @@
+{
+  "status": "passed",
+  "release": "0.5.0",
+  "recorded_at_utc": "2026-11-29T12:44:06.099577+00:00",
+  "command": "JAX_PLATFORMS=cpu PYTHONPATH=outputs/dynamical-mnist/src work/metal-env/bin/python -m pytest outputs/dynamical-mnist/tests outputs/dynamical-mnist/baselines -q",
+  "passed": 342,
+  "skipped": 0,
+  "seconds": 26.67,
+  "backend": "CPU",
+  "versions": {
+    "numpy": "2.2.6",
+    "jax": "0.4.38",
+    "jaxlib": "0.4.38",
+    "torch": "2.15.0",
+    "optax": "0.2.4",
+    "pytest": "9.2.0"
+  },
+  "additional_run": {
+    "command": "PYTHONPATH=outputs/dynamical-mnist/src work/.venv/bin/python -m pytest outputs/dynamical-mnist/tests -q",
+    "passed": 330,
+    "skipped": 0,
+    "seconds": 16.58,
+    "jax": "0.12.1",
+    "scope": "core/data/native tests; optional baseline suite tested in main run"
+  },
+  "coverage": [
+    "All eight systems and every compatible layout across NumPy, PyTorch, and JAX",
+    "Independent float64 RK4 and analytic harmonic van der Pol references; analytic torus embedding and phase evolution",
+    "Local and hierarchical diffusion graphs and leaf observation maps",
+    "Planar sinusoid/van der Pol/FitzHugh-Nagumo embedding: independent R(u,v,0), canonical 2D states, 3D observations, normalization, class overrides, and plane normals before the nonlinear gain map",
+    "Uniform SO2 equal angle gaps; embedded unoriented plane separation uses abs normal dot products; full SO3 intrinsic angles independently cross-checked with sign-invariant quaternion distances",
+    "Proper rotations, immutable seeded configuration JSON/pickle/hash round trips, unchanged canonical trajectories, and RNG locality",
+    "Intrinsic pairwise distance spectra invariant across seeds, common proper rotations, and class permutations; no global optimality assertion",
+    "Static digit geometry, categorical labels, pixel support, bounded intensity, and rotated-sine floating-point peak safeguards",
+    "JAX jit/vmap/static-config/autodiff and invalid-row/divergence behavior; PyTorch template/initial-state gradients and deterministic Dataset/DataLoader",
+    "Offline and atomic MNIST loading and NumPy-only base import",
+    "Matched baseline families, causal/autonomous semantics, gradients, scan parity and checkpoint integrity"
+  ],
+  "uniform_rotation_measurements": {
+    "so2": {
+      "minimum_degrees_over_checked_seeds": 35.999998574559704,
+      "maximum_pairwise_spectrum_deviation_radians": 1.8220574826699476e-08,
+      "seeds": [
+        0,
+        1,
+        9,
+        2147483655,
+        9223372036854775807
+      ]
+    },
+    "planes": {
+      "minimum_degrees_over_checked_seeds": 46.67461763840684,
+      "maximum_pairwise_spectrum_deviation_radians": 5.361944066528679e-08,
+      "seeds": [
+        0,
+        1,
+        9,
+        2147483655,
+        9223372036854775807
+      ]
+    },
+    "so3": {
+      "minimum_degrees_over_checked_seeds": 128.52375127437128,
+      "maximum_pairwise_spectrum_deviation_radians": 2.4971571477294674e-08,
+      "seeds": [
+        0,
+        1,
+        9,
+        2147483655,
+        9223372036854775807
+      ]
+    }
+  },
+  "measurement_notes": "RP2 identifies opposite plane normals; full SO3 identifies both quaternion signs. Matrix angles use a stable atan2 of relative-rotation skew and trace, avoiding arccos amplification near pi. These are measured properties of the shipped finite codes, not a global optimality proof.",
+  "source_sha256": {
+    "baselines/__init__.py": "b904757823884673438122f61c286503fda5d0263106a5b920bab676785c8b21",
+    "baselines/models.py": "c53c867399508da491d506254919a9d030cd9dc7b1c57e4c0ad50d865ca4d618",
+    "baselines/test_models.py": "d3d210815dc4e07056a06374b0a543362186a1ac36a41d3bae4cbf1aa351f7df",
+    "baselines/train.py": "97b9f9cd478f277223acccefcb68a6e88323c660f2dc58ca53acd445c894adcc",
+    "src/dynamical_mnist/__init__.py": "65250c00c479a60e05686e436bdf14cb9e20b84a8f19e7aa30a5874b18e7c23e",
+    "src/dynamical_mnist/_core.py": "0a1550752db9607916760aec6ebaea888d9c7d2f0e9ccf625f50aec0d8b9d53b",
+    "src/dynamical_mnist/config.py": "e0b9c5abcccb6c7fa4c71aaf9e3ad66a88415257d8ac0054b45f7e82b369f100",
+    "src/dynamical_mnist/data.py": "5f968b4ac297c48aabfc5714c05d42191ca85bb509867c17120667505056f957",
+    "src/dynamical_mnist/jax.py": "6151c475fca62ca58a730a4ae0b7f872ea1e925327a23ea3106899ff933454fb",
+    "src/dynamical_mnist/numpy.py": "9c83d610f3ca281628d6716d5911ca76e9643383326af0948bbd608c11b75274",
+    "src/dynamical_mnist/rotations.py": "bd6ee3fab0accbbee737a107abe6e3123855812c257eaed0a761521ba1ca7c44",
+    "src/dynamical_mnist/torch.py": "3a4d6195dfe73ef6a157a00fff45fe26d8e6cb258635b5712e13446467cebdf0",
+    "tests/conftest.py": "91d12b489c2a3f30ac3e61bde921d3e5679e662b977f933b388a3312d5e611fa",
+    "tests/test_config.py": "7d5acb8eb7522c81ba8fb3cdd53b7a69c615304b4147608df2858f2a533f6ccc",
+    "tests/test_data.py": "5afe237ad3401b87a28b7f2762b0a88d0bd1aa634aad3c9a1bc31249d4110710",
+    "tests/test_dynamics.py": "6bc31d1a046be9a5cdc59b7292b2e4b014027be7351469508887a993333b3141",
+    "tests/test_embedding.py": "b3af058e5387266c1dbb82600ae2c44450e46dac05796a873076a46192542e38",
+    "tests/test_jax.py": "8c021041ff28085f1c49b71c04c4c0ad81bb129866bcb49f656caa07fa3c1cc8",
+    "tests/test_layouts.py": "ba93c27df0d310f0c9db0334dcc584499f4353b4f7b29b7ea3241f5226b8f2e3",
+    "tests/test_new_systems.py": "7f4023d543294294742af6e53eab2ee2645b41ec1942c634083a6c94e96183b1",
+    "tests/test_rotations.py": "6616715985a6db9aa7cd94340d7250887fbf1adcff1071088957505bea04787a",
+    "tests/test_torch.py": "9754b81e659fed4879922a9275582238457479f39263a2dfe6777c9e74e549cf",
+    "tests/test_uniform_rotations.py": "ba0ec8aaa19b983381971fadfdd82ba88de9160a59ede6fe19ad2102ef7b2ba0"
+  },
+  "packaging_metadata_sha256": {
+    "pyproject.toml": "4dc39534187895eae0e9aaad4161d1091344eb4fd1e005a468194f0d75a9dfb7",
+    "MANIFEST.in": "c06bdb7c9b9edfd5826e3b7428fc9886bcd3495edcd94f9024b3dc8ec8474ebe",
+    "CITATION.cff": "a8ab1e8f576fe6ddc5217c1c446a9f15d192040897c55a436f818359bc740d65",
+    "CITATION.bib": "87310226aba6be492d0786803561916d9a561b29f6055f4002e898bfb06978fb",
+    "LICENSE": "4f4964090729d65c1125f747212ba62bda28d851a0174b66e07ec362d7e206d7"
+  },
+  "packaging_note": "After the test run, MANIFEST.in was extended to include the PDF exports of the checked scientific figures; source and tests were unchanged.",
+  "apple_gpu": {
+    "jax_devices": [
+      "METAL:0"
+    ],
+    "torch_device": "mps",
+    "uniform_rotation_checks": [
+      {
+        "system": "sinusoid",
+        "layout": "thirds",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 5.960464477539063e-08,
+          "observations": 5.960464477539063e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "sinusoid",
+        "layout": "rgb",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 5.960464477539063e-08,
+          "observations": 5.960464477539063e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "vanderpol",
+        "layout": "thirds",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 0.0,
+          "observations": 2.9802322387695312e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "vanderpol",
+        "layout": "rgb",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 0.0,
+          "observations": 2.9802322387695312e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "fitzhugh_nagumo",
+        "layout": "thirds",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 1.862645149230957e-09,
+          "observations": 5.960464477539063e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "fitzhugh_nagumo",
+        "layout": "rgb",
+        "embed_3d": true,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 1.862645149230957e-09,
+          "observations": 5.960464477539063e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "sinusoid",
+        "layout": "rgb",
+        "embed_3d": false,
+        "state_shape": [
+          2,
+          8,
+          3
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 5.960464477539063e-08,
+          "observations": 5.960464477539063e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "lorenz",
+        "layout": "rgb",
+        "embed_3d": false,
+        "state_shape": [
+          2,
+          8,
+          3
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 1.9073486328125e-06,
+          "observations": 2.384185791015625e-07,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "rossler",
+        "layout": "thirds",
+        "embed_3d": false,
+        "state_shape": [
+          2,
+          8,
+          3
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 9.5367431640625e-07,
+          "observations": 2.384185791015625e-07,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "torus",
+        "layout": "rgb",
+        "embed_3d": false,
+        "state_shape": [
+          2,
+          8,
+          3
+        ],
+        "observation_shape": [
+          2,
+          8,
+          3
+        ],
+        "jax_max_errors": {
+          "frames": 2.9802322387695312e-08,
+          "states": 1.1920928955078125e-07,
+          "observations": 1.1920928955078125e-07,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      },
+      {
+        "system": "vanderpol",
+        "layout": "halves",
+        "embed_3d": false,
+        "state_shape": [
+          2,
+          8,
+          2
+        ],
+        "observation_shape": [
+          2,
+          8,
+          2
+        ],
+        "jax_max_errors": {
+          "frames": 5.960464477539063e-08,
+          "states": 0.0,
+          "observations": 2.9802322387695312e-08,
+          "gains": 5.960464477539063e-08
+        },
+        "jax_and_torch_mps_parity_and_gradients": "passed"
+      }
+    ]
+  },
+  "gallery": {
+    "animations": 20,
+    "validation": "Source and GIF hashes, frame counts, changing image intensities, and generating-array reproduction checked.",
+    "manifest": "docs/gallery/manifest.json",
+    "manifest_sha256": "b85e2edfce6e0aa08ce8b9a97123f271339efe8333347cffaf4fb499bc228dd1",
+    "assets": {
+      "sinusoid_1d": {
+        "frames": 200,
+        "bytes": 1922986,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "sinusoid_2d": {
+        "frames": 200,
+        "bytes": 1826928,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "sinusoid_3d": {
+        "frames": 200,
+        "bytes": 3268429,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "rossler_periodic": {
+        "frames": 180,
+        "bytes": 2612130,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "rossler_period2": {
+        "frames": 180,
+        "bytes": 2597776,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "rossler_period4": {
+        "frames": 180,
+        "bytes": 2694610,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "rossler_chaotic": {
+        "frames": 180,
+        "bytes": 2740191,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "lorenz": {
+        "frames": 200,
+        "bytes": 3512229,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "local": {
+        "frames": 200,
+        "bytes": 2920509,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "hierarchical": {
+        "frames": 200,
+        "bytes": 2821555,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "vanderpol_smooth": {
+        "frames": 240,
+        "bytes": 1904929,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "vanderpol_relaxation": {
+        "frames": 240,
+        "bytes": 1616746,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "fitzhugh_nagumo": {
+        "frames": 240,
+        "bytes": 2309384,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "torus": {
+        "frames": 240,
+        "bytes": 3926632,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": true
+      },
+      "lorenz_class_rotations_thirds": {
+        "frames": 200,
+        "bytes": 7712948,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform"
+      },
+      "lorenz_class_rotations_rgb": {
+        "frames": 200,
+        "bytes": 7300254,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform"
+      },
+      "embedding_sine_cosine": {
+        "frames": 200,
+        "bytes": 9143006,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform",
+        "max_plane_residual": 2.3403579518799233e-08
+      },
+      "embedding_vanderpol_smooth": {
+        "frames": 240,
+        "bytes": 10958662,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform",
+        "max_plane_residual": 3.11527456053895e-08
+      },
+      "embedding_vanderpol_relaxation": {
+        "frames": 240,
+        "bytes": 10749447,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform",
+        "max_plane_residual": 3.462869280212999e-08
+      },
+      "embedding_fitzhugh_nagumo": {
+        "frames": 240,
+        "bytes": 10441270,
+        "sampled_pixel_frames_differ": 4,
+        "legacy_bytes_retained": false,
+        "rotation_scheme": "uniform",
+        "max_plane_residual": 5.415439385814125e-08
+      }
+    }
+  },
+  "citation": {
+    "validator": "cffconvert 2.0.0",
+    "schema": "Citation File Format 1.2.0",
+    "status": "passed",
+    "command": "cffconvert --validate -i CITATION.cff"
+  },
+  "backward_compatibility": {
+    "comparison_release": "0.4.0",
+    "representative_cases": 16,
+    "returned_arrays": 96,
+    "result": "Retained existing NumPy configurations matched the installed previous release bitwise."
+  },
+  "baseline_smoke": {
+    "source_release": "0.5.0",
+    "device": "CPU JAX",
+    "architecture": "mlp",
+    "system": "sinusoid",
+    "embed_3d": true,
+    "class_rotations": "uniform",
+    "steps": 3,
+    "training_templates": 8,
+    "test_templates": 4,
+    "frames": 12,
+    "context": 4,
+    "state_probe_coordinates": 2,
+    "observation_probe_coordinates": 3,
+    "completed": [
+      "training",
+      "checkpoint",
+      "autonomous rollout",
+      "state and observation probes"
+    ],
+    "interpretation": "End-to-end execution check only; three updates do not measure learning quality."
+  },
+  "rotation_design": {
+    "path": "docs/rotation_design.json",
+    "sha256": "97c1587bd74e1971f45650f7ad75595daffbbecf2372ae86062cb766986208f9",
+    "reproduction": "64-start offline optimizer reproduced the shipped vectors in the recorded environment."
+  }
+}

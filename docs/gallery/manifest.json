@@ -1,0 +1,3644 @@
+{
+  "template": {
+    "source": "MNIST test",
+    "index": 61,
+    "label": 8
+  },
+  "image_range": [
+    0,
+    1
+  ],
+  "framewise_normalization": false,
+  "playback_frame_ms": 40,
+  "palette": "One fixed 256-color palette per animation",
+  "state_semantics": "Returned generating coordinates, not learned latents. Sinusoidal signals need not form a complete autonomous state.",
+  "loop_semantics": "The loop restarts a finite example; it does not establish trajectory periodicity.",
+  "animations": {
+    "sinusoid_1d": {
+      "title": "One sinusoid \u00b7 global intensity",
+      "config": {
+        "system": "sinusoid",
+        "layout": "global",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 100,
+        "frequencies": [
+          0.5
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.2
+        ],
+        "parameters": {},
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": null,
+        "scale": null,
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": null,
+      "state_shape": [
+        1,
+        200,
+        1
+      ],
+      "gain_shape": [
+        1,
+        200,
+        1
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        -0.9999338388442993
+      ],
+      "state_max": [
+        0.9999338388442993
+      ],
+      "gain_min": [
+        0.2000264674425125
+      ],
+      "gain_max": [
+        0.9999735355377197
+      ],
+      "state_sha256": "54674b6c6a8e7f362262ac8cedc989807edabade6a5d60c81a909c173950333b",
+      "thirds_rgb_states_and_gains_exactly_equal": false,
+      "gif_bytes": 1922986,
+      "gif_sha256": "7eeb4aea9b5e98275bfd569944756227a18fb36d5d30d9efd608a237118ef7c7",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "sinusoid_2d": {
+      "title": "Sine / cosine \u00b7 horizontal halves",
+      "config": {
+        "system": "sinusoid",
+        "layout": "halves",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 100,
+        "frequencies": [
+          0.5,
+          0.5
+        ],
+        "amplitudes": [
+          1.0,
+          1.0
+        ],
+        "phases": [
+          0.0,
+          1.5707963267948966
+        ],
+        "parameters": {},
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": null,
+        "scale": null,
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": null,
+      "state_shape": [
+        1,
+        200,
+        2
+      ],
+      "gain_shape": [
+        1,
+        200,
+        2
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        -0.9980267882347107,
+        -1.0
+      ],
+      "state_max": [
+        0.9980267882347107,
+        1.0
+      ],
+      "gain_min": [
+        0.20078928768634796,
+        0.20000000298023224
+      ],
+      "gain_max": [
+        0.9992107152938843,
+        1.0
+      ],
+      "state_sha256": "13692158569e9759051f0fe479dc16b826371f6585218c3d7cb8abddfdc8a5f8",
+      "thirds_rgb_states_and_gains_exactly_equal": false,
+      "gif_bytes": 1826928,
+      "gif_sha256": "26be68833b5fbbbdebe5298b110c73bbaa5487bfcdcd611dd8eaf5e300c6e90c",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "sinusoid_3d": {
+      "title": "Three sinusoidal signals \u00b7 distinct frequencies",
+      "config": {
+        "system": "sinusoid",
+        "layout": "thirds",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 100,
+        "frequencies": [
+          0.25,
+          0.375,
+          0.5
+        ],
+        "amplitudes": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "phases": [
+          0.0,
+          1.5707963267948966,
+          0.7853981633974483
+        ],
+        "parameters": {},
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": null,
+        "scale": null,
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": null,
+      "state_shape": [
+        1,
+        200,
+        3
+      ],
+      "gain_shape": [
+        1,
+        200,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        -1.0,
+        -1.0,
+        -0.9995065927505493
+      ],
+      "state_max": [
+        1.0,
+        1.0,
+        0.9995065927505493
+      ],
+      "gain_min": [
+        0.20000000298023224,
+        0.20000000298023224,
+        0.20019736886024475
+      ],
+      "gain_max": [
+        1.0,
+        1.0,
+        0.9998026490211487
+      ],
+      "state_sha256": "e12cac93ca7cba2d8718548a6e552f75f24df7a2727e5d2d13b8a45fa32c77cc",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 3268429,
+      "gif_sha256": "f9a1a2395def1ce5ec192e75b0c493492948bab733de60ec5a77ac8f975b06cc",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "rossler_periodic": {
+      "title": "R\u00f6ssler \u00b7 period-1 preset",
+      "config": {
+        "system": "rossler",
+        "layout": "thirds",
+        "frames": 180,
+        "dt": 0.16,
+        "substeps": 16,
+        "burn_in": 100000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.08,
+          "b": 0.3,
+          "c": 4.9
+        },
+        "class_parameters": {},
+        "preset": "periodic",
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          0.15
+        ],
+        "scale": [
+          3.5,
+          3.5,
+          0.3
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        180,
+        3
+      ],
+      "gain_shape": [
+        1,
+        180,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 4.0,
+      "state_min": [
+        -2.9992356300354004,
+        -3.091548442840576,
+        -0.1132454201579094
+      ],
+      "state_max": [
+        3.076671600341797,
+        2.8958733081817627,
+        0.4182632565498352
+      ],
+      "gain_min": [
+        0.3221321105957031,
+        0.3167726397514343,
+        0.3179371953010559
+      ],
+      "gain_max": [
+        0.882377028465271,
+        0.8716293573379517,
+        0.8853869438171387
+      ],
+      "state_sha256": "027605e06f437f6e5a861026bcf7b5ea2db8d41f2b8757713d6b2f4b0d649e91",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 2612130,
+      "gif_sha256": "962fc68526dde88ffa0ba005aa71df95e9c1e07013b6a650f43d186047979a07",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "rossler_period2": {
+      "title": "R\u00f6ssler \u00b7 period-2 preset",
+      "config": {
+        "system": "rossler",
+        "layout": "thirds",
+        "frames": 180,
+        "dt": 0.16,
+        "substeps": 16,
+        "burn_in": 100000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.25,
+          "b": 0.3,
+          "c": 4.9
+        },
+        "class_parameters": {},
+        "preset": "period2",
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          2.5
+        ],
+        "scale": [
+          6.0,
+          6.0,
+          3.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        180,
+        3
+      ],
+      "gain_shape": [
+        1,
+        180,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 4.0,
+      "state_min": [
+        -5.224862098693848,
+        -6.295889854431152,
+        -0.15446685254573822
+      ],
+      "state_max": [
+        6.4638752937316895,
+        4.4571051597595215,
+        5.197897434234619
+      ],
+      "gain_min": [
+        0.3192857503890991,
+        0.287384033203125,
+        0.3164692521095276
+      ],
+      "gain_max": [
+        0.9168801307678223,
+        0.8523458242416382,
+        0.8863825798034668
+      ],
+      "state_sha256": "700a08d9363e1e8d107d66bdac22890d5cd52243fa1861bd8beb5b1f39cbefe4",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 2597776,
+      "gif_sha256": "5bb0a17017d28b163c5d18883f70967fd6033b82da20d3cf4d433e0875ce34cb",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "rossler_period4": {
+      "title": "R\u00f6ssler \u00b7 period-4 preset",
+      "config": {
+        "system": "rossler",
+        "layout": "thirds",
+        "frames": 180,
+        "dt": 0.16,
+        "substeps": 16,
+        "burn_in": 100000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.275,
+          "b": 0.3,
+          "c": 4.9
+        },
+        "class_parameters": {},
+        "preset": "period4",
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          3.4
+        ],
+        "scale": [
+          6.0,
+          6.0,
+          4.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        180,
+        3
+      ],
+      "gain_shape": [
+        1,
+        180,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 4.0,
+      "state_min": [
+        -5.4255499839782715,
+        -6.689194202423096,
+        -0.15713366866111755
+      ],
+      "state_max": [
+        6.838161945343018,
+        4.5507025718688965,
+        6.895592212677002
+      ],
+      "gain_min": [
+        0.3126540184020996,
+        0.27768975496292114,
+        0.3155841529369354
+      ],
+      "gain_max": [
+        0.9257243871688843,
+        0.8560653924942017,
+        0.8813396692276001
+      ],
+      "state_sha256": "3f029bd8c74b425c0c23cf8ac3b3e86fb972329e6c327346d1af7b0eec8f1ec6",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 2694610,
+      "gif_sha256": "037db3db8549152472ed5485e3949259b6d116791ed473e0c8c479a061918f4a",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "rossler_chaotic": {
+      "title": "R\u00f6ssler \u00b7 chaotic-regime preset",
+      "config": {
+        "system": "rossler",
+        "layout": "thirds",
+        "frames": 180,
+        "dt": 0.16,
+        "substeps": 16,
+        "burn_in": 100000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.3,
+          "b": 0.3,
+          "c": 4.9
+        },
+        "class_parameters": {},
+        "preset": "chaotic",
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          4.5
+        ],
+        "scale": [
+          6.0,
+          6.0,
+          5.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        180,
+        3
+      ],
+      "gain_shape": [
+        1,
+        180,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 4.0,
+      "state_min": [
+        -5.638650894165039,
+        -7.133233547210693,
+        -0.16029193997383118
+      ],
+      "state_max": [
+        6.635651588439941,
+        4.644947052001953,
+        6.024519920349121
+      ],
+      "gain_min": [
+        0.30595242977142334,
+        0.2679084837436676,
+        0.3073791563510895
+      ],
+      "gain_max": [
+        0.9210492968559265,
+        0.8597362637519836,
+        0.7183176279067993
+      ],
+      "state_sha256": "58afc348d98b57c3a2922da7e26cfb653592a4a1df8e7df4fef90e0c1624a3e3",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 2740191,
+      "gif_sha256": "71829467576a9632f1b8eb1b1b61ab6723eaa61f848952064530cc50a710cfed",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "lorenz": {
+      "title": "Lorenz \u00b7 standard parameter example",
+      "config": {
+        "system": "lorenz",
+        "layout": "thirds",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 1000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "sigma": 10.0,
+          "rho": 28.0,
+          "beta": 2.6666666666666665
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          25.0
+        ],
+        "scale": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          20.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        200,
+        3
+      ],
+      "gain_shape": [
+        1,
+        200,
+        3
+      ],
+      "plotted_node": null,
+      "plotted_patch_zero_based": null,
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        -17.536151885986328,
+        -23.342981338500977,
+        6.908073425292969
+      ],
+      "state_max": [
+        15.822574615478516,
+        19.724275588989258,
+        43.80842971801758
+      ],
+      "gain_min": [
+        0.27040961384773254,
+        0.2340790331363678,
+        0.26579421758651733
+      ],
+      "gain_max": [
+        0.9134721159934998,
+        0.946209192276001,
+        0.9397489428520203
+      ],
+      "state_sha256": "766c46c411a523210c8c18cb9c887245af6ff946916beff3fee667fa28b768c0",
+      "thirds_rgb_states_and_gains_exactly_equal": true,
+      "gif_bytes": 3512229,
+      "gif_sha256": "20f721969f47dff26c57d375c29f497ab4d42861e55b87909f77c643d6bae69f",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "local": {
+      "title": "Locally coupled Lorenz \u00b7 fixed image patches",
+      "config": {
+        "system": "local",
+        "layout": "patches",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 1000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "sigma": 10.0,
+          "rho": 28.0,
+          "beta": 2.6666666666666665,
+          "coupling": 1.0
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          25.0
+        ],
+        "scale": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": null,
+      "state_shape": [
+        1,
+        200,
+        16,
+        3
+      ],
+      "gain_shape": [
+        1,
+        200,
+        16
+      ],
+      "plotted_node": 9,
+      "plotted_patch_zero_based": [
+        2,
+        1
+      ],
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        [
+          -14.776505470275879,
+          -19.20754623413086,
+          6.373602390289307
+        ],
+        [
+          -14.543108940124512,
+          -19.431076049804688,
+          9.357539176940918
+        ],
+        [
+          -15.891759872436523,
+          -22.461118698120117,
+          7.590468883514404
+        ],
+        [
+          -14.15978717803955,
+          -19.383617401123047,
+          5.875354766845703
+        ],
+        [
+          -15.308247566223145,
+          -20.805753707885742,
+          4.387684345245361
+        ],
+        [
+          -15.045642852783203,
+          -20.20667839050293,
+          9.518773078918457
+        ],
+        [
+          -16.858356475830078,
+          -23.720184326171875,
+          6.2953314781188965
+        ],
+        [
+          -17.448816299438477,
+          -25.256633758544922,
+          3.4337778091430664
+        ],
+        [
+          -16.807992935180664,
+          -23.324142456054688,
+          6.9289422035217285
+        ],
+        [
+          -16.85700798034668,
+          -22.38083267211914,
+          7.248804569244385
+        ],
+        [
+          -16.693986892700195,
+          -23.37965202331543,
+          6.787543773651123
+        ],
+        [
+          -15.28002643585205,
+          -21.242050170898438,
+          8.2005033493042
+        ],
+        [
+          -10.29191780090332,
+          -12.15197467803955,
+          22.819339752197266
+        ],
+        [
+          -15.319793701171875,
+          -20.793846130371094,
+          10.538386344909668
+        ],
+        [
+          -15.439892768859863,
+          -21.19313621520996,
+          9.99585247039795
+        ],
+        [
+          -16.866127014160156,
+          -23.45878791809082,
+          6.727748870849609
+        ]
+      ],
+      "state_max": [
+        [
+          17.357370376586914,
+          23.72038459777832,
+          43.809173583984375
+        ],
+        [
+          15.966527938842773,
+          21.09682846069336,
+          41.73637390136719
+        ],
+        [
+          16.21492576599121,
+          22.928495407104492,
+          42.27212142944336
+        ],
+        [
+          17.315092086791992,
+          23.87538719177246,
+          44.31901168823242
+        ],
+        [
+          17.466079711914062,
+          24.818483352661133,
+          44.4395866394043
+        ],
+        [
+          15.6720552444458,
+          21.492258071899414,
+          41.42081069946289
+        ],
+        [
+          15.933735847473145,
+          22.097261428833008,
+          43.846431732177734
+        ],
+        [
+          14.012871742248535,
+          18.06942367553711,
+          45.062503814697266
+        ],
+        [
+          13.582329750061035,
+          21.128677368164062,
+          42.912322998046875
+        ],
+        [
+          15.335082054138184,
+          20.645099639892578,
+          43.28725814819336
+        ],
+        [
+          14.347383499145508,
+          18.90566062927246,
+          43.53041076660156
+        ],
+        [
+          15.73078441619873,
+          21.948455810546875,
+          42.41085433959961
+        ],
+        [
+          -5.70867395401001,
+          -5.498359680175781,
+          30.7174015045166
+        ],
+        [
+          13.842978477478027,
+          19.106271743774414,
+          40.7994499206543
+        ],
+        [
+          15.445051193237305,
+          21.6221923828125,
+          41.126495361328125
+        ],
+        [
+          15.672473907470703,
+          22.508159637451172,
+          43.081764221191406
+        ]
+      ],
+      "gain_min": [
+        0.29789385199546814,
+        0.300599068403244,
+        0.28581860661506653,
+        0.30518072843551636,
+        0.2919638454914093,
+        0.2948523461818695,
+        0.2764328420162201,
+        0.27116093039512634,
+        0.2768983244895935,
+        0.27644526958465576,
+        0.277961403131485,
+        0.2922705411911011,
+        0.3618045151233673,
+        0.2918385863304138,
+        0.2905448079109192,
+        0.27636125683784485
+      ],
+      "gain_max": [
+        0.9280446171760559,
+        0.9149421453475952,
+        0.9174271821975708,
+        0.9276746511459351,
+        0.9289881587028503,
+        0.9119111895561218,
+        0.9146092534065247,
+        0.8930168151855469,
+        0.8875839114189148,
+        0.9083269834518433,
+        0.8970832228660583,
+        0.9125231504440308,
+        0.45471620559692383,
+        0.8909000158309937,
+        0.9095104336738586,
+        0.9119155406951904
+      ],
+      "state_sha256": "fc0079905961f3931fcf10a927514fdffe5de904f0043352075f0087b2c307e8",
+      "thirds_rgb_states_and_gains_exactly_equal": false,
+      "gif_bytes": 2920509,
+      "gif_sha256": "43c461c46fad694bed3fd35f76857fd023f5c48cde1ff565a77e60e4fc6172fe",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "hierarchical": {
+      "title": "Hierarchically coupled Lorenz \u00b7 visible leaf patches",
+      "config": {
+        "system": "hierarchical",
+        "layout": "patches",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 1000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "sigma": 10.0,
+          "rho": 28.0,
+          "beta": 2.6666666666666665,
+          "coupling": 1.0
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          25.0
+        ],
+        "scale": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "grid": [
+          4,
+          4
+        ]
+      },
+      "seed": 7,
+      "initial_state": null,
+      "state_shape": [
+        1,
+        200,
+        21,
+        3
+      ],
+      "gain_shape": [
+        1,
+        200,
+        21
+      ],
+      "plotted_node": 14,
+      "plotted_patch_zero_based": [
+        2,
+        1
+      ],
+      "simulation_units_per_playback_second": 1.0,
+      "state_min": [
+        [
+          4.908214092254639,
+          3.733515977859497,
+          20.50807762145996
+        ],
+        [
+          -17.21906852722168,
+          -24.058048248291016,
+          6.090478897094727
+        ],
+        [
+          -17.86293601989746,
+          -24.70567512512207,
+          3.5099759101867676
+        ],
+        [
+          -16.469175338745117,
+          -22.705385208129883,
+          7.931736946105957
+        ],
+        [
+          4.9505791664123535,
+          3.9527931213378906,
+          20.450132369995117
+        ],
+        [
+          -16.51654815673828,
+          -21.39541244506836,
+          3.2110133171081543
+        ],
+        [
+          -16.681089401245117,
+          -22.169633865356445,
+          8.083741188049316
+        ],
+        [
+          -16.383943557739258,
+          -22.22608184814453,
+          8.131053924560547
+        ],
+        [
+          -14.771642684936523,
+          -20.38730239868164,
+          5.145576000213623
+        ],
+        [
+          -14.280662536621094,
+          -19.489971160888672,
+          7.361088275909424
+        ],
+        [
+          -17.607622146606445,
+          -24.579561233520508,
+          4.745997428894043
+        ],
+        [
+          -16.250795364379883,
+          -20.972585678100586,
+          9.562500953674316
+        ],
+        [
+          -16.445037841796875,
+          -22.669790267944336,
+          7.208402633666992
+        ],
+        [
+          -16.083309173583984,
+          -22.053813934326172,
+          8.250785827636719
+        ],
+        [
+          -15.755964279174805,
+          -21.01618003845215,
+          9.701051712036133
+        ],
+        [
+          -14.422072410583496,
+          -20.3542423248291,
+          8.592450141906738
+        ],
+        [
+          -15.12307071685791,
+          -21.527568817138672,
+          9.540288925170898
+        ],
+        [
+          -15.280282974243164,
+          -21.654903411865234,
+          8.458263397216797
+        ],
+        [
+          -16.03827476501465,
+          -22.288768768310547,
+          8.067331314086914
+        ],
+        [
+          -16.460941314697266,
+          -23.636415481567383,
+          6.528257369995117
+        ],
+        [
+          1.8368321657180786,
+          -0.13028724491596222,
+          13.576445579528809
+        ]
+      ],
+      "state_max": [
+        [
+          11.483807563781738,
+          13.678167343139648,
+          32.887474060058594
+        ],
+        [
+          15.509607315063477,
+          21.122894287109375,
+          44.0410041809082
+        ],
+        [
+          15.774742126464844,
+          21.22259521484375,
+          45.57669448852539
+        ],
+        [
+          15.821847915649414,
+          21.73377227783203,
+          42.376304626464844
+        ],
+        [
+          11.40713119506836,
+          13.695891380310059,
+          32.77764129638672
+        ],
+        [
+          18.398435592651367,
+          25.779621124267578,
+          46.26689910888672
+        ],
+        [
+          15.58116626739502,
+          21.446582794189453,
+          42.83711242675781
+        ],
+        [
+          16.113719940185547,
+          21.10075569152832,
+          41.86498260498047
+        ],
+        [
+          17.333921432495117,
+          24.651588439941406,
+          44.807586669921875
+        ],
+        [
+          16.025638580322266,
+          22.608789443969727,
+          42.98490524291992
+        ],
+        [
+          14.287508964538574,
+          19.114307403564453,
+          44.41826248168945
+        ],
+        [
+          15.649992942810059,
+          21.727781295776367,
+          41.3609504699707
+        ],
+        [
+          15.868620872497559,
+          21.402738571166992,
+          43.18853759765625
+        ],
+        [
+          16.597084045410156,
+          21.54323387145996,
+          42.43967056274414
+        ],
+        [
+          15.045101165771484,
+          20.959747314453125,
+          41.362060546875
+        ],
+        [
+          16.39418601989746,
+          21.808103561401367,
+          42.227325439453125
+        ],
+        [
+          15.760046005249023,
+          21.421489715576172,
+          41.30082702636719
+        ],
+        [
+          15.682089805603027,
+          22.184906005859375,
+          41.97397232055664
+        ],
+        [
+          16.40201759338379,
+          22.231595993041992,
+          42.57940673828125
+        ],
+        [
+          15.857513427734375,
+          20.863740921020508,
+          43.573814392089844
+        ],
+        [
+          14.134894371032715,
+          17.719234466552734,
+          37.70226287841797
+        ]
+      ],
+      "gain_min": [
+        0.7264062166213989,
+        0.2731720805168152,
+        0.26766154170036316,
+        0.2800961434841156,
+        0.7274221777915955,
+        0.2796420156955719,
+        0.2780824601650238,
+        0.28091898560523987,
+        0.29794958233833313,
+        0.30371716618537903,
+        0.2698000967502594,
+        0.28221940994262695,
+        0.2803283929824829,
+        0.28388145565986633,
+        0.2872156500816345,
+        0.30202701687812805,
+        0.2939926087856293,
+        0.29226773977279663,
+        0.28433340787887573,
+        0.2801752984523773,
+        0.6487388014793396
+      ],
+      "gain_max": [
+        0.857742428779602,
+        0.9101988673210144,
+        0.9129787683486938,
+        0.9134646654129028,
+        0.8565427660942078,
+        0.9366317391395569,
+        0.9109567403793335,
+        0.9164224863052368,
+        0.9278396368026733,
+        0.9155394434928894,
+        0.8963651657104492,
+        0.9116803407669067,
+        0.9139447808265686,
+        0.9211247563362122,
+        0.9051416516304016,
+        0.9191802740097046,
+        0.912826657295227,
+        0.9120160341262817,
+        0.9192560911178589,
+        0.9138309359550476,
+        0.8945156931877136
+      ],
+      "state_sha256": "4a6cde5c09a871bd6579909b42a8ad849daa9bd9e2b016aff9c34a795b6dc564",
+      "thirds_rgb_states_and_gains_exactly_equal": false,
+      "gif_bytes": 2821555,
+      "gif_sha256": "2c50006b2972d65e8c249aa42b68f1c77b00793c71acf31dbe3130a428d054d5",
+      "source": {
+        "script": "docs/gallery/generator_v02.py",
+        "sha256": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131",
+        "api_version": "0.2.0",
+        "numpy_version": "2.2.6"
+      }
+    },
+    "vanderpol_smooth": {
+      "title": "Van der Pol \u00b7 smooth oscillation",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "vanderpol",
+        "layout": "halves",
+        "frames": 240,
+        "dt": 0.12,
+        "substeps": 12,
+        "burn_in": 10000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "mu": 0.2
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          2.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {},
+        "rotation_seed": 0,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": null,
+      "template_indices": [
+        61
+      ],
+      "labels": [
+        8
+      ],
+      "initial_state": [
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        240,
+        2
+      ],
+      "observation_shape": [
+        1,
+        240,
+        2
+      ],
+      "gain_shape": [
+        1,
+        240,
+        2
+      ],
+      "state_min": [
+        -1.9996248483657837,
+        -2.0440964698791504
+      ],
+      "state_max": [
+        2.000413417816162,
+        2.0436737537384033
+      ],
+      "observation_min": [
+        -0.9998124241828918,
+        -1.0220482349395752
+      ],
+      "observation_max": [
+        1.000206708908081,
+        1.0218368768692017
+      ],
+      "gain_min": [
+        0.2953938841819763,
+        0.2917202115058899
+      ],
+      "gain_max": [
+        0.904672384262085,
+        0.9082454442977905
+      ],
+      "simulation_units_per_playback_second": 3.0,
+      "state_sha256": "51e3f3b2978ae6b0c8f24d675da6ec93ee24385c912624b15b7c76b4a4095ad8",
+      "observation_sha256": "78b40ae54012eb29a22d35d21320ed294594223317fdc81edfe57d5829024f40",
+      "gain_sha256": "44c78d86eaf7a3091b94ab1df5eaa01693d85ca684408d71870d5b8db5135f9c",
+      "gif_bytes": 1904929,
+      "gif_sha256": "03591fec7c116f34b29d9a0f982509ff8179469b6d55dc8cebe2a986b851afb1",
+      "thirds_rgb_states_observations_and_gains_exactly_equal": false
+    },
+    "vanderpol_relaxation": {
+      "title": "Van der Pol \u00b7 relaxation oscillation",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "vanderpol",
+        "layout": "halves",
+        "frames": 240,
+        "dt": 0.12,
+        "substeps": 12,
+        "burn_in": 10000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "mu": 3.0
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          5.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {},
+        "rotation_seed": 0,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": null,
+      "template_indices": [
+        61
+      ],
+      "labels": [
+        8
+      ],
+      "initial_state": [
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        240,
+        2
+      ],
+      "observation_shape": [
+        1,
+        240,
+        2
+      ],
+      "gain_shape": [
+        1,
+        240,
+        2
+      ],
+      "state_min": [
+        -2.022718667984009,
+        -5.031189441680908
+      ],
+      "state_max": [
+        2.0221619606018066,
+        4.991931915283203
+      ],
+      "observation_min": [
+        -1.0113593339920044,
+        -1.0062378644943237
+      ],
+      "observation_max": [
+        1.0110809803009033,
+        0.9983863830566406
+      ],
+      "gain_min": [
+        0.2934705317020416,
+        0.29431942105293274
+      ],
+      "gain_max": [
+        0.90648353099823,
+        0.9043662548065186
+      ],
+      "simulation_units_per_playback_second": 3.0,
+      "state_sha256": "732111ce33915bb4b3aa44e35c647524cb36120939526a719315f9ed8bda075d",
+      "observation_sha256": "6c01b51a0eb36ca15f27e17f1144b56ac87272b561a86f1319a2f763e4f33da5",
+      "gain_sha256": "238c5695854e657425714b3cd51753e4030f17b771285bbbc8b99020b05ed126",
+      "gif_bytes": 1616746,
+      "gif_sha256": "8926c4c6ad7e897f57ac0f12ef2062c8f5d8084a4cad601ef9edd196aac5769c",
+      "thirds_rgb_states_observations_and_gains_exactly_equal": false
+    },
+    "fitzhugh_nagumo": {
+      "title": "FitzHugh\u2013Nagumo \u00b7 repetitive spiking",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "fitzhugh_nagumo",
+        "layout": "halves",
+        "frames": 240,
+        "dt": 0.4,
+        "substeps": 40,
+        "burn_in": 20000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.7,
+          "b": 0.8,
+          "tau": 12.5,
+          "current": 0.5
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          1.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {},
+        "rotation_seed": 0,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": null,
+      "template_indices": [
+        61
+      ],
+      "labels": [
+        8
+      ],
+      "initial_state": [
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        240,
+        2
+      ],
+      "observation_shape": [
+        1,
+        240,
+        2
+      ],
+      "gain_shape": [
+        1,
+        240,
+        2
+      ],
+      "state_min": [
+        -1.9692379236221313,
+        -0.24573713541030884
+      ],
+      "state_max": [
+        1.8505403995513916,
+        1.3937468528747559
+      ],
+      "observation_min": [
+        -0.9846189618110657,
+        -0.24573713541030884
+      ],
+      "observation_max": [
+        0.9252701997756958,
+        1.3937468528747559
+      ],
+      "gain_min": [
+        0.29797661304473877,
+        0.5036370754241943
+      ],
+      "gain_max": [
+        0.8913524150848389,
+        0.9535970091819763
+      ],
+      "simulation_units_per_playback_second": 10.0,
+      "state_sha256": "33c584119faf8fc87f653ccf3fc3bce3c571973f1bf503c3b025f1b05c6d6d87",
+      "observation_sha256": "c95eacb1d7b39ac4b9056fd688644abef6aafa5b4eb7fa701d707e1595ee402d",
+      "gain_sha256": "78c800452803c76199a4d434e17cc37e1a3447caf09aea0c2e61bfa17d506728",
+      "gif_bytes": 2309384,
+      "gif_sha256": "e9853a5959fd3711fe0418a5547deeae72e67ced9260613e166d5b50d379af92",
+      "thirds_rgb_states_observations_and_gains_exactly_equal": false
+    },
+    "torus": {
+      "title": "Two-frequency torus \u00b7 analytic phase evolution",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "torus",
+        "layout": "thirds",
+        "frames": 240,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 100,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "frequency1": 0.25,
+          "frequency2": 0.3535533905932738,
+          "major_radius": 2.0,
+          "minor_radius": 0.75
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.75,
+          2.75,
+          0.75
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {},
+        "rotation_seed": 0,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": null,
+      "template_indices": [
+        61
+      ],
+      "labels": [
+        8
+      ],
+      "initial_state": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "state_shape": [
+        1,
+        240,
+        3
+      ],
+      "observation_shape": [
+        1,
+        240,
+        3
+      ],
+      "gain_shape": [
+        1,
+        240,
+        3
+      ],
+      "state_min": [
+        -2.701129198074341,
+        -2.71010422706604,
+        -0.75
+      ],
+      "state_max": [
+        2.75,
+        2.580078125,
+        0.75
+      ],
+      "observation_min": [
+        -0.9822288155555725,
+        -0.985492467880249,
+        -1.0
+      ],
+      "observation_max": [
+        1.0,
+        0.9382102489471436,
+        1.0
+      ],
+      "gain_min": [
+        0.29838836193084717,
+        0.29782652854919434,
+        0.29536232352256775
+      ],
+      "gain_max": [
+        0.9046376943588257,
+        0.893759548664093,
+        0.9046376943588257
+      ],
+      "simulation_units_per_playback_second": 1.0,
+      "state_sha256": "244815c6b4a5ccc6fe13fbda86ccfada408a63e49eedd024792519a4a00627c5",
+      "observation_sha256": "bccb0a5336fc362a2a109531d9bfbf9033e4de019fefa51648a20140d3d1db77",
+      "gain_sha256": "37e3d10aed46359695126aeaa7e26fd61c79809ae80e832ee5460ba3cc93e96a",
+      "gif_bytes": 3926632,
+      "gif_sha256": "3f5582eacf2df92c3ddc7ef3a1afe82e82c7fbae2c65a16329a4a59969161411",
+      "thirds_rgb_states_observations_and_gains_exactly_equal": true
+    },
+    "lorenz_class_rotations_thirds": {
+      "title": "Lorenz with fixed class rotations: thirds",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "lorenz",
+        "layout": "thirds",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 1000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "sigma": 10.0,
+          "rho": 28.0,
+          "beta": 2.6666666666666665
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          25.0
+        ],
+        "scale": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              -0.3405543565750122,
+              -0.5654748678207397,
+              -0.7511730194091797
+            ],
+            [
+              0.21180446445941925,
+              0.7322544455528259,
+              -0.6472575068473816
+            ],
+            [
+              0.9160576462745667,
+              -0.3795281648635864,
+              -0.1296023279428482
+            ]
+          ],
+          "1": [
+            [
+              0.9686562418937683,
+              -0.15404613316059113,
+              0.19487132132053375
+            ],
+            [
+              0.08755006641149521,
+              -0.5224331617355347,
+              -0.8481736779212952
+            ],
+            [
+              0.23246511816978455,
+              0.8386497497558594,
+              -0.4925714135169983
+            ]
+          ],
+          "2": [
+            [
+              0.8154658079147339,
+              0.3541702926158905,
+              -0.45779794454574585
+            ],
+            [
+              0.5671518445014954,
+              -0.33102262020111084,
+              0.7541636228561401
+            ],
+            [
+              0.1155608743429184,
+              -0.874635636806488,
+              -0.47080594301223755
+            ]
+          ],
+          "3": [
+            [
+              -0.4456545412540436,
+              0.8807132244110107,
+              -0.16042529046535492
+            ],
+            [
+              0.16058588027954102,
+              -0.09764884412288666,
+              -0.9821796417236328
+            ],
+            [
+              -0.880683958530426,
+              -0.463474839925766,
+              -0.09791246056556702
+            ]
+          ],
+          "4": [
+            [
+              -0.7670217752456665,
+              -0.13580724596977234,
+              0.6270837187767029
+            ],
+            [
+              0.06392011791467667,
+              -0.9886544942855835,
+              -0.13592813909053802
+            ],
+            [
+              0.6384291648864746,
+              -0.06417658179998398,
+              0.7670003771781921
+            ]
+          ],
+          "5": [
+            [
+              0.46881619095802307,
+              -0.7790711522102356,
+              0.4162445366382599
+            ],
+            [
+              0.7382417321205139,
+              0.6043345332145691,
+              0.2996312975883484
+            ],
+            [
+              -0.48498502373695374,
+              0.1668170839548111,
+              0.8584646582603455
+            ]
+          ],
+          "6": [
+            [
+              0.39108508825302124,
+              0.8659138679504395,
+              -0.3118422329425812
+            ],
+            [
+              -0.8532941937446594,
+              0.46810853481292725,
+              0.2297028750181198
+            ],
+            [
+              0.3448789119720459,
+              0.17625980079174042,
+              0.921949565410614
+            ]
+          ],
+          "7": [
+            [
+              -0.7913198471069336,
+              0.5063448548316956,
+              0.34267744421958923
+            ],
+            [
+              0.5901942849159241,
+              0.48627492785453796,
+              0.6443658471107483
+            ],
+            [
+              0.15963588654994965,
+              0.7121457457542419,
+              -0.6836408376693726
+            ]
+          ],
+          "8": [
+            [
+              -0.3015570640563965,
+              -0.47030144929885864,
+              -0.8293852210044861
+            ],
+            [
+              -0.48457568883895874,
+              -0.6735579967498779,
+              0.5581272840499878
+            ],
+            [
+              -0.8211271166801453,
+              0.5702071785926819,
+              -0.024780476465821266
+            ]
+          ],
+          "9": [
+            [
+              -0.05238417536020279,
+              -0.5707788467407227,
+              0.8194311261177063
+            ],
+            [
+              -0.9615556597709656,
+              0.25032922625541687,
+              0.11289823800325394
+            ],
+            [
+              -0.26956748962402344,
+              -0.7820145487785339,
+              -0.5619489550590515
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          20.0
+        ],
+        [
+          1.0,
+          1.0,
+          20.0
+        ],
+        [
+          1.0,
+          1.0,
+          20.0
+        ]
+      ],
+      "state_shape": [
+        3,
+        200,
+        3
+      ],
+      "observation_shape": [
+        3,
+        200,
+        3
+      ],
+      "gain_shape": [
+        3,
+        200,
+        3
+      ],
+      "state_min": [
+        -17.536151885986328,
+        -23.342981338500977,
+        6.908073425292969
+      ],
+      "state_max": [
+        15.822574615478516,
+        19.724275588989258,
+        43.80842971801758
+      ],
+      "observation_min": [
+        -1.5700349807739258,
+        -1.7541428804397583,
+        -1.527276873588562
+      ],
+      "observation_max": [
+        1.501118540763855,
+        1.9183995723724365,
+        1.6173059940338135
+      ],
+      "gain_min": [
+        0.2331874966621399,
+        0.22326193749904633,
+        0.23601704835891724
+      ],
+      "gain_max": [
+        0.9621400833129883,
+        0.9831140637397766,
+        0.9696930050849915
+      ],
+      "simulation_units_per_playback_second": 1.0,
+      "state_sha256": "8d433bd5eea88bf7e8120468c3629446d93e13ab57c91ff904cc7c2c15d1668a",
+      "observation_sha256": "0d81bb42fb9a16420c3456680b28f33794a9e0e42718d73a994a815a4ee10571",
+      "gain_sha256": "57cb1434a634b18727c32ea08190d7d7c9d6189c1a6cc5491035fec0d1d553e7",
+      "gif_bytes": 7712948,
+      "gif_sha256": "b8bcfee9316d328a4a38fece9d657b25b1dd7e8705c82b6ecd65a23756d199a7",
+      "canonical_states_identical_across_classes": true,
+      "plotted_coordinates": "Raw canonical reference; normalized rotated observations in class panels"
+    },
+    "lorenz_class_rotations_rgb": {
+      "title": "Lorenz with fixed class rotations: rgb",
+      "source": {
+        "script": "examples/make_extended_gifs.py",
+        "sha256": "5bd3768e4c96453ab316647ed0881e2d4cda676ad95a43a598e0cba56c2ae524",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "lorenz",
+        "layout": "rgb",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 1000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "sigma": 10.0,
+          "rho": 28.0,
+          "beta": 2.6666666666666665
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0,
+          25.0
+        ],
+        "scale": [
+          15.0,
+          15.0,
+          15.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              -0.3405543565750122,
+              -0.5654748678207397,
+              -0.7511730194091797
+            ],
+            [
+              0.21180446445941925,
+              0.7322544455528259,
+              -0.6472575068473816
+            ],
+            [
+              0.9160576462745667,
+              -0.3795281648635864,
+              -0.1296023279428482
+            ]
+          ],
+          "1": [
+            [
+              0.9686562418937683,
+              -0.15404613316059113,
+              0.19487132132053375
+            ],
+            [
+              0.08755006641149521,
+              -0.5224331617355347,
+              -0.8481736779212952
+            ],
+            [
+              0.23246511816978455,
+              0.8386497497558594,
+              -0.4925714135169983
+            ]
+          ],
+          "2": [
+            [
+              0.8154658079147339,
+              0.3541702926158905,
+              -0.45779794454574585
+            ],
+            [
+              0.5671518445014954,
+              -0.33102262020111084,
+              0.7541636228561401
+            ],
+            [
+              0.1155608743429184,
+              -0.874635636806488,
+              -0.47080594301223755
+            ]
+          ],
+          "3": [
+            [
+              -0.4456545412540436,
+              0.8807132244110107,
+              -0.16042529046535492
+            ],
+            [
+              0.16058588027954102,
+              -0.09764884412288666,
+              -0.9821796417236328
+            ],
+            [
+              -0.880683958530426,
+              -0.463474839925766,
+              -0.09791246056556702
+            ]
+          ],
+          "4": [
+            [
+              -0.7670217752456665,
+              -0.13580724596977234,
+              0.6270837187767029
+            ],
+            [
+              0.06392011791467667,
+              -0.9886544942855835,
+              -0.13592813909053802
+            ],
+            [
+              0.6384291648864746,
+              -0.06417658179998398,
+              0.7670003771781921
+            ]
+          ],
+          "5": [
+            [
+              0.46881619095802307,
+              -0.7790711522102356,
+              0.4162445366382599
+            ],
+            [
+              0.7382417321205139,
+              0.6043345332145691,
+              0.2996312975883484
+            ],
+            [
+              -0.48498502373695374,
+              0.1668170839548111,
+              0.8584646582603455
+            ]
+          ],
+          "6": [
+            [
+              0.39108508825302124,
+              0.8659138679504395,
+              -0.3118422329425812
+            ],
+            [
+              -0.8532941937446594,
+              0.46810853481292725,
+              0.2297028750181198
+            ],
+            [
+              0.3448789119720459,
+              0.17625980079174042,
+              0.921949565410614
+            ]
+          ],
+          "7": [
+            [
+              -0.7913198471069336,
+              0.5063448548316956,
+              0.34267744421958923
+            ],
+            [
+              0.5901942849159241,
+              0.48627492785453796,
+              0.6443658471107483
+            ],
+            [
+              0.15963588654994965,
+              0.7121457457542419,
+              -0.6836408376693726
+            ]
+          ],
+          "8": [
+            [
+              -0.3015570640563965,
+              -0.47030144929885864,
+              -0.8293852210044861
+            ],
+            [
+              -0.48457568883895874,
+              -0.6735579967498779,
+              0.5581272840499878
+            ],
+            [
+              -0.8211271166801453,
+              0.5702071785926819,
+              -0.024780476465821266
+            ]
+          ],
+          "9": [
+            [
+              -0.05238417536020279,
+              -0.5707788467407227,
+              0.8194311261177063
+            ],
+            [
+              -0.9615556597709656,
+              0.25032922625541687,
+              0.11289823800325394
+            ],
+            [
+              -0.26956748962402344,
+              -0.7820145487785339,
+              -0.5619489550590515
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": false
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": [
+        [
+          1.0,
+          1.0,
+          20.0
+        ],
+        [
+          1.0,
+          1.0,
+          20.0
+        ],
+        [
+          1.0,
+          1.0,
+          20.0
+        ]
+      ],
+      "state_shape": [
+        3,
+        200,
+        3
+      ],
+      "observation_shape": [
+        3,
+        200,
+        3
+      ],
+      "gain_shape": [
+        3,
+        200,
+        3
+      ],
+      "state_min": [
+        -17.536151885986328,
+        -23.342981338500977,
+        6.908073425292969
+      ],
+      "state_max": [
+        15.822574615478516,
+        19.724275588989258,
+        43.80842971801758
+      ],
+      "observation_min": [
+        -1.5700349807739258,
+        -1.7541428804397583,
+        -1.527276873588562
+      ],
+      "observation_max": [
+        1.501118540763855,
+        1.9183995723724365,
+        1.6173059940338135
+      ],
+      "gain_min": [
+        0.2331874966621399,
+        0.22326193749904633,
+        0.23601704835891724
+      ],
+      "gain_max": [
+        0.9621400833129883,
+        0.9831140637397766,
+        0.9696930050849915
+      ],
+      "simulation_units_per_playback_second": 1.0,
+      "state_sha256": "8d433bd5eea88bf7e8120468c3629446d93e13ab57c91ff904cc7c2c15d1668a",
+      "observation_sha256": "0d81bb42fb9a16420c3456680b28f33794a9e0e42718d73a994a815a4ee10571",
+      "gain_sha256": "57cb1434a634b18727c32ea08190d7d7c9d6189c1a6cc5491035fec0d1d553e7",
+      "gif_bytes": 7300254,
+      "gif_sha256": "08b54676a97c32d68a558083060d993eaaa42364993408b9a071943d0ebbc69c",
+      "canonical_states_identical_across_classes": true,
+      "plotted_coordinates": "Raw canonical reference; normalized rotated observations in class panels"
+    },
+    "embedding_sine_cosine": {
+      "title": "Cosine / sine \u00b7 fixed 3D observation planes",
+      "source": {
+        "script": "examples/make_embedding_gifs.py",
+        "sha256": "f3d1e71599d4fbf1a19ffda681a27faacc2063746f2d60fde82b79843276f698",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "sinusoid",
+        "layout": "thirds",
+        "frames": 200,
+        "dt": 0.04,
+        "substeps": 4,
+        "burn_in": 100,
+        "frequencies": [
+          0.5,
+          0.5
+        ],
+        "amplitudes": [
+          1.0,
+          1.0
+        ],
+        "phases": [
+          1.5707963267948966,
+          0.0
+        ],
+        "parameters": {},
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": null,
+        "scale": null,
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              0.29251670837402344,
+              0.8654842376708984,
+              0.4066583216190338
+            ],
+            [
+              0.009524483233690262,
+              -0.4278748035430908,
+              0.9037878513336182
+            ],
+            [
+              0.9562129974365234,
+              -0.26049983501434326,
+              -0.13340382277965546
+            ]
+          ],
+          "1": [
+            [
+              -0.37246018648147583,
+              -0.7949886918067932,
+              0.4788177013397217
+            ],
+            [
+              -0.11000272631645203,
+              -0.474484920501709,
+              -0.8733633160591125
+            ],
+            [
+              0.9215057492256165,
+              -0.3779643177986145,
+              0.08927582949399948
+            ]
+          ],
+          "2": [
+            [
+              0.09061454236507416,
+              0.6572223901748657,
+              -0.7482297420501709
+            ],
+            [
+              0.9202833771705627,
+              0.23188476264476776,
+              0.31513169407844543
+            ],
+            [
+              0.380614697933197,
+              -0.7171388864517212,
+              -0.5838186740875244
+            ]
+          ],
+          "3": [
+            [
+              0.23060846328735352,
+              -0.07454186677932739,
+              -0.970187246799469
+            ],
+            [
+              0.8871359825134277,
+              0.425734281539917,
+              0.17815740406513214
+            ],
+            [
+              0.39976176619529724,
+              -0.9017726182937622,
+              0.16430671513080597
+            ]
+          ],
+          "4": [
+            [
+              0.5078049898147583,
+              0.18404579162597656,
+              0.8415825963020325
+            ],
+            [
+              -0.8354362845420837,
+              0.3435666859149933,
+              0.42896169424057007
+            ],
+            [
+              -0.21019116044044495,
+              -0.9209175109863281,
+              0.32822340726852417
+            ]
+          ],
+          "5": [
+            [
+              0.5923983454704285,
+              0.4571171998977661,
+              0.6634064316749573
+            ],
+            [
+              0.27801570296287537,
+              -0.88885498046875,
+              0.36420339345932007
+            ],
+            [
+              0.7561557292938232,
+              -0.03131607547402382,
+              -0.653641939163208
+            ]
+          ],
+          "6": [
+            [
+              -0.9469600319862366,
+              0.2629682719707489,
+              -0.1847008466720581
+            ],
+            [
+              0.3062177002429962,
+              0.5641167759895325,
+              -0.7668135166168213
+            ],
+            [
+              -0.09745479375123978,
+              -0.7827004194259644,
+              -0.6147215962409973
+            ]
+          ],
+          "7": [
+            [
+              -0.23271673917770386,
+              -0.8319297432899475,
+              -0.5037218928337097
+            ],
+            [
+              0.7877689599990845,
+              -0.464978963136673,
+              0.40399831533432007
+            ],
+            [
+              -0.570318341255188,
+              -0.3027993142604828,
+              0.7635768055915833
+            ]
+          ],
+          "8": [
+            [
+              0.767962634563446,
+              0.6152126789093018,
+              -0.1781761646270752
+            ],
+            [
+              0.6147100329399109,
+              -0.7860903143882751,
+              -0.0647583082318306
+            ],
+            [
+              -0.17990268766880035,
+              -0.05979471653699875,
+              -0.9818653464317322
+            ]
+          ],
+          "9": [
+            [
+              -0.621931791305542,
+              -0.7807841897010803,
+              0.05980697646737099
+            ],
+            [
+              0.5488064289093018,
+              -0.4890802502632141,
+              -0.677946925163269
+            ],
+            [
+              0.5585806369781494,
+              -0.3888143002986908,
+              0.7326739430427551
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": true
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": null,
+      "state_shape": [
+        3,
+        200,
+        2
+      ],
+      "observation_shape": [
+        3,
+        200,
+        3
+      ],
+      "gain_shape": [
+        3,
+        200,
+        3
+      ],
+      "fixed_plane_normals": [
+        [
+          0.4066583216190338,
+          0.9037878513336182,
+          -0.13340382277965546
+        ],
+        [
+          -0.970187246799469,
+          0.17815740406513214,
+          0.16430671513080597
+        ],
+        [
+          -0.1781761646270752,
+          -0.0647583082318306,
+          -0.9818653464317322
+        ]
+      ],
+      "max_plane_residual": 2.7806741798030998e-08,
+      "canonical_states_identical_across_classes": true,
+      "thirds_rgb_states_observations_and_gains_exactly_equal": true,
+      "simulation_units_per_playback_second": 1.0,
+      "state_sha256": "cdc8e7430968d1243c1594fa12e81d66e275fdd683e76eed9a9e40582b030d30",
+      "observation_sha256": "33c113191e2696eafbdfd6543ae7474b4870ed0c3a937288d8a3e105de480d90",
+      "gain_sha256": "4b82f227d0cda03445cd27824fbd9230cb1925bc97e9151d7adf48cdaebe762d",
+      "state_min": [
+        -1.0,
+        -0.9980267882347107
+      ],
+      "state_max": [
+        1.0,
+        0.9980267882347107
+      ],
+      "observation_min": [
+        -0.695020854473114,
+        -0.7053561806678772,
+        -0.7007114291191101
+      ],
+      "observation_max": [
+        0.6950207948684692,
+        0.7053561210632324,
+        0.7007114291191101
+      ],
+      "gain_min": [
+        0.3219916522502899,
+        0.3178575336933136,
+        0.3197154402732849
+      ],
+      "gain_max": [
+        0.8780083060264587,
+        0.8821424245834351,
+        0.8802846074104309
+      ],
+      "gif_bytes": 9143006,
+      "gif_sha256": "5f79e5f843d847573ce8af75afcdf64deb403e0a482c610fcad7fe4e0024f965",
+      "plot_semantics": "Canonical 2D state at left; fixed rotated 3D observations and prescribed plane normals at right."
+    },
+    "embedding_vanderpol_smooth": {
+      "title": "Van der Pol, mu=0.2 \u00b7 fixed 3D observation planes",
+      "source": {
+        "script": "examples/make_embedding_gifs.py",
+        "sha256": "f3d1e71599d4fbf1a19ffda681a27faacc2063746f2d60fde82b79843276f698",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "vanderpol",
+        "layout": "thirds",
+        "frames": 240,
+        "dt": 0.12,
+        "substeps": 12,
+        "burn_in": 10000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "mu": 0.2
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          2.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              0.29251670837402344,
+              0.8654842376708984,
+              0.4066583216190338
+            ],
+            [
+              0.009524483233690262,
+              -0.4278748035430908,
+              0.9037878513336182
+            ],
+            [
+              0.9562129974365234,
+              -0.26049983501434326,
+              -0.13340382277965546
+            ]
+          ],
+          "1": [
+            [
+              -0.37246018648147583,
+              -0.7949886918067932,
+              0.4788177013397217
+            ],
+            [
+              -0.11000272631645203,
+              -0.474484920501709,
+              -0.8733633160591125
+            ],
+            [
+              0.9215057492256165,
+              -0.3779643177986145,
+              0.08927582949399948
+            ]
+          ],
+          "2": [
+            [
+              0.09061454236507416,
+              0.6572223901748657,
+              -0.7482297420501709
+            ],
+            [
+              0.9202833771705627,
+              0.23188476264476776,
+              0.31513169407844543
+            ],
+            [
+              0.380614697933197,
+              -0.7171388864517212,
+              -0.5838186740875244
+            ]
+          ],
+          "3": [
+            [
+              0.23060846328735352,
+              -0.07454186677932739,
+              -0.970187246799469
+            ],
+            [
+              0.8871359825134277,
+              0.425734281539917,
+              0.17815740406513214
+            ],
+            [
+              0.39976176619529724,
+              -0.9017726182937622,
+              0.16430671513080597
+            ]
+          ],
+          "4": [
+            [
+              0.5078049898147583,
+              0.18404579162597656,
+              0.8415825963020325
+            ],
+            [
+              -0.8354362845420837,
+              0.3435666859149933,
+              0.42896169424057007
+            ],
+            [
+              -0.21019116044044495,
+              -0.9209175109863281,
+              0.32822340726852417
+            ]
+          ],
+          "5": [
+            [
+              0.5923983454704285,
+              0.4571171998977661,
+              0.6634064316749573
+            ],
+            [
+              0.27801570296287537,
+              -0.88885498046875,
+              0.36420339345932007
+            ],
+            [
+              0.7561557292938232,
+              -0.03131607547402382,
+              -0.653641939163208
+            ]
+          ],
+          "6": [
+            [
+              -0.9469600319862366,
+              0.2629682719707489,
+              -0.1847008466720581
+            ],
+            [
+              0.3062177002429962,
+              0.5641167759895325,
+              -0.7668135166168213
+            ],
+            [
+              -0.09745479375123978,
+              -0.7827004194259644,
+              -0.6147215962409973
+            ]
+          ],
+          "7": [
+            [
+              -0.23271673917770386,
+              -0.8319297432899475,
+              -0.5037218928337097
+            ],
+            [
+              0.7877689599990845,
+              -0.464978963136673,
+              0.40399831533432007
+            ],
+            [
+              -0.570318341255188,
+              -0.3027993142604828,
+              0.7635768055915833
+            ]
+          ],
+          "8": [
+            [
+              0.767962634563446,
+              0.6152126789093018,
+              -0.1781761646270752
+            ],
+            [
+              0.6147100329399109,
+              -0.7860903143882751,
+              -0.0647583082318306
+            ],
+            [
+              -0.17990268766880035,
+              -0.05979471653699875,
+              -0.9818653464317322
+            ]
+          ],
+          "9": [
+            [
+              -0.621931791305542,
+              -0.7807841897010803,
+              0.05980697646737099
+            ],
+            [
+              0.5488064289093018,
+              -0.4890802502632141,
+              -0.677946925163269
+            ],
+            [
+              0.5585806369781494,
+              -0.3888143002986908,
+              0.7326739430427551
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": true
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "state_shape": [
+        3,
+        240,
+        2
+      ],
+      "observation_shape": [
+        3,
+        240,
+        3
+      ],
+      "gain_shape": [
+        3,
+        240,
+        3
+      ],
+      "fixed_plane_normals": [
+        [
+          0.4066583216190338,
+          0.9037878513336182,
+          -0.13340382277965546
+        ],
+        [
+          -0.970187246799469,
+          0.17815740406513214,
+          0.16430671513080597
+        ],
+        [
+          -0.1781761646270752,
+          -0.0647583082318306,
+          -0.9818653464317322
+        ]
+      ],
+      "max_plane_residual": 3.905109124957562e-08,
+      "canonical_states_identical_across_classes": true,
+      "thirds_rgb_states_observations_and_gains_exactly_equal": true,
+      "simulation_units_per_playback_second": 3.0,
+      "state_sha256": "5507acda201615b3d058b3f90e6ae4156349d731f46992d7899a0bceb59957e4",
+      "observation_sha256": "7306f719bbf30032b47cde90513bfc0a3893ad78ea24cb258e292e3af502f83a",
+      "gain_sha256": "693c185214f86de7eccdb52dd1e135ef3f9e35878ebafed9a47d62b4db48079d",
+      "state_min": [
+        -1.9996248483657837,
+        -2.0440964698791504
+      ],
+      "state_max": [
+        2.000413417816162,
+        2.0436737537384033
+      ],
+      "observation_min": [
+        -1.0247904062271118,
+        -1.0000115633010864,
+        -0.9879293441772461
+      ],
+      "observation_max": [
+        1.0242435932159424,
+        1.0004268884658813,
+        0.9880812764167786
+      ],
+      "gain_min": [
+        0.2912757992744446,
+        0.29536038637161255,
+        0.2974088191986084
+      ],
+      "gain_max": [
+        0.9086357355117798,
+        0.9047093391418457,
+        0.9026171565055847
+      ],
+      "gif_bytes": 10958662,
+      "gif_sha256": "44500f977b2dd6aac7da858dd0d55cb49af14cfc34b457c5334b75c0c3735b02",
+      "plot_semantics": "Canonical 2D state at left; fixed rotated 3D observations and prescribed plane normals at right."
+    },
+    "embedding_vanderpol_relaxation": {
+      "title": "Van der Pol, mu=3 \u00b7 fixed 3D observation planes",
+      "source": {
+        "script": "examples/make_embedding_gifs.py",
+        "sha256": "f3d1e71599d4fbf1a19ffda681a27faacc2063746f2d60fde82b79843276f698",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "vanderpol",
+        "layout": "thirds",
+        "frames": 240,
+        "dt": 0.12,
+        "substeps": 12,
+        "burn_in": 10000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "mu": 3.0
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          5.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              0.29251670837402344,
+              0.8654842376708984,
+              0.4066583216190338
+            ],
+            [
+              0.009524483233690262,
+              -0.4278748035430908,
+              0.9037878513336182
+            ],
+            [
+              0.9562129974365234,
+              -0.26049983501434326,
+              -0.13340382277965546
+            ]
+          ],
+          "1": [
+            [
+              -0.37246018648147583,
+              -0.7949886918067932,
+              0.4788177013397217
+            ],
+            [
+              -0.11000272631645203,
+              -0.474484920501709,
+              -0.8733633160591125
+            ],
+            [
+              0.9215057492256165,
+              -0.3779643177986145,
+              0.08927582949399948
+            ]
+          ],
+          "2": [
+            [
+              0.09061454236507416,
+              0.6572223901748657,
+              -0.7482297420501709
+            ],
+            [
+              0.9202833771705627,
+              0.23188476264476776,
+              0.31513169407844543
+            ],
+            [
+              0.380614697933197,
+              -0.7171388864517212,
+              -0.5838186740875244
+            ]
+          ],
+          "3": [
+            [
+              0.23060846328735352,
+              -0.07454186677932739,
+              -0.970187246799469
+            ],
+            [
+              0.8871359825134277,
+              0.425734281539917,
+              0.17815740406513214
+            ],
+            [
+              0.39976176619529724,
+              -0.9017726182937622,
+              0.16430671513080597
+            ]
+          ],
+          "4": [
+            [
+              0.5078049898147583,
+              0.18404579162597656,
+              0.8415825963020325
+            ],
+            [
+              -0.8354362845420837,
+              0.3435666859149933,
+              0.42896169424057007
+            ],
+            [
+              -0.21019116044044495,
+              -0.9209175109863281,
+              0.32822340726852417
+            ]
+          ],
+          "5": [
+            [
+              0.5923983454704285,
+              0.4571171998977661,
+              0.6634064316749573
+            ],
+            [
+              0.27801570296287537,
+              -0.88885498046875,
+              0.36420339345932007
+            ],
+            [
+              0.7561557292938232,
+              -0.03131607547402382,
+              -0.653641939163208
+            ]
+          ],
+          "6": [
+            [
+              -0.9469600319862366,
+              0.2629682719707489,
+              -0.1847008466720581
+            ],
+            [
+              0.3062177002429962,
+              0.5641167759895325,
+              -0.7668135166168213
+            ],
+            [
+              -0.09745479375123978,
+              -0.7827004194259644,
+              -0.6147215962409973
+            ]
+          ],
+          "7": [
+            [
+              -0.23271673917770386,
+              -0.8319297432899475,
+              -0.5037218928337097
+            ],
+            [
+              0.7877689599990845,
+              -0.464978963136673,
+              0.40399831533432007
+            ],
+            [
+              -0.570318341255188,
+              -0.3027993142604828,
+              0.7635768055915833
+            ]
+          ],
+          "8": [
+            [
+              0.767962634563446,
+              0.6152126789093018,
+              -0.1781761646270752
+            ],
+            [
+              0.6147100329399109,
+              -0.7860903143882751,
+              -0.0647583082318306
+            ],
+            [
+              -0.17990268766880035,
+              -0.05979471653699875,
+              -0.9818653464317322
+            ]
+          ],
+          "9": [
+            [
+              -0.621931791305542,
+              -0.7807841897010803,
+              0.05980697646737099
+            ],
+            [
+              0.5488064289093018,
+              -0.4890802502632141,
+              -0.677946925163269
+            ],
+            [
+              0.5585806369781494,
+              -0.3888143002986908,
+              0.7326739430427551
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": true
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": [
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ],
+        [
+          2.0,
+          0.0
+        ]
+      ],
+      "state_shape": [
+        3,
+        240,
+        2
+      ],
+      "observation_shape": [
+        3,
+        240,
+        3
+      ],
+      "gain_shape": [
+        3,
+        240,
+        3
+      ],
+      "fixed_plane_normals": [
+        [
+          0.4066583216190338,
+          0.9037878513336182,
+          -0.13340382277965546
+        ],
+        [
+          -0.970187246799469,
+          0.17815740406513214,
+          0.16430671513080597
+        ],
+        [
+          -0.1781761646270752,
+          -0.0647583082318306,
+          -0.9818653464317322
+        ]
+      ],
+      "max_plane_residual": 3.924641944763607e-08,
+      "canonical_states_identical_across_classes": true,
+      "thirds_rgb_states_observations_and_gains_exactly_equal": true,
+      "simulation_units_per_playback_second": 3.0,
+      "state_sha256": "3d4e04663b4089ee850c3f997be45b5e70294cc5ab793db8e0af01f06901d1fd",
+      "observation_sha256": "911eade076582d2a11dde6bd95185ed7b88df5b1a30116b1a7fea966d2efd870",
+      "gain_sha256": "334d22eba4a3ef922b6e9db46e45f32ff43e946804b21e7cf6427c34495fb1c7",
+      "state_min": [
+        -2.022718667984009,
+        -5.031189441680908
+      ],
+      "state_max": [
+        2.0221619606018066,
+        4.991931915283203
+      ],
+      "observation_min": [
+        -1.0802360773086548,
+        -1.0143508911132812,
+        -0.9708291292190552
+      ],
+      "observation_max": [
+        1.0812056064605713,
+        1.0122718811035156,
+        0.9708634614944458
+      ],
+      "gain_min": [
+        0.2826853394508362,
+        0.2929777503013611,
+        0.3003726601600647
+      ],
+      "gain_max": [
+        0.9174582958221436,
+        0.9066799879074097,
+        0.8996334075927734
+      ],
+      "gif_bytes": 10749447,
+      "gif_sha256": "9e30abfffcd974432db1a14b19f69c107cfdd4667dcccc8ef335ccd0d2cfe0e5",
+      "plot_semantics": "Canonical 2D state at left; fixed rotated 3D observations and prescribed plane normals at right."
+    },
+    "embedding_fitzhugh_nagumo": {
+      "title": "FitzHugh\u2013Nagumo \u00b7 fixed 3D observation planes",
+      "source": {
+        "script": "examples/make_embedding_gifs.py",
+        "sha256": "f3d1e71599d4fbf1a19ffda681a27faacc2063746f2d60fde82b79843276f698",
+        "helpers": {
+          "examples/make_gifs.py": "51fd4cc29f26b87d27c1daae173218e8f9dd2304bf2fd7d3190feba1c5470131"
+        },
+        "api_version": "0.5.0",
+        "numpy_version": "2.2.6"
+      },
+      "config": {
+        "system": "fitzhugh_nagumo",
+        "layout": "thirds",
+        "frames": 240,
+        "dt": 0.4,
+        "substeps": 40,
+        "burn_in": 20000,
+        "frequencies": [
+          1.0
+        ],
+        "amplitudes": [
+          1.0
+        ],
+        "phases": [
+          0.0
+        ],
+        "parameters": {
+          "a": 0.7,
+          "b": 0.8,
+          "tau": 12.5,
+          "current": 0.5
+        },
+        "class_parameters": {},
+        "preset": null,
+        "floor": 0.2,
+        "center": [
+          0.0,
+          0.0
+        ],
+        "scale": [
+          2.0,
+          1.0
+        ],
+        "grid": [
+          4,
+          4
+        ],
+        "rotation": null,
+        "class_rotations": {
+          "0": [
+            [
+              0.29251670837402344,
+              0.8654842376708984,
+              0.4066583216190338
+            ],
+            [
+              0.009524483233690262,
+              -0.4278748035430908,
+              0.9037878513336182
+            ],
+            [
+              0.9562129974365234,
+              -0.26049983501434326,
+              -0.13340382277965546
+            ]
+          ],
+          "1": [
+            [
+              -0.37246018648147583,
+              -0.7949886918067932,
+              0.4788177013397217
+            ],
+            [
+              -0.11000272631645203,
+              -0.474484920501709,
+              -0.8733633160591125
+            ],
+            [
+              0.9215057492256165,
+              -0.3779643177986145,
+              0.08927582949399948
+            ]
+          ],
+          "2": [
+            [
+              0.09061454236507416,
+              0.6572223901748657,
+              -0.7482297420501709
+            ],
+            [
+              0.9202833771705627,
+              0.23188476264476776,
+              0.31513169407844543
+            ],
+            [
+              0.380614697933197,
+              -0.7171388864517212,
+              -0.5838186740875244
+            ]
+          ],
+          "3": [
+            [
+              0.23060846328735352,
+              -0.07454186677932739,
+              -0.970187246799469
+            ],
+            [
+              0.8871359825134277,
+              0.425734281539917,
+              0.17815740406513214
+            ],
+            [
+              0.39976176619529724,
+              -0.9017726182937622,
+              0.16430671513080597
+            ]
+          ],
+          "4": [
+            [
+              0.5078049898147583,
+              0.18404579162597656,
+              0.8415825963020325
+            ],
+            [
+              -0.8354362845420837,
+              0.3435666859149933,
+              0.42896169424057007
+            ],
+            [
+              -0.21019116044044495,
+              -0.9209175109863281,
+              0.32822340726852417
+            ]
+          ],
+          "5": [
+            [
+              0.5923983454704285,
+              0.4571171998977661,
+              0.6634064316749573
+            ],
+            [
+              0.27801570296287537,
+              -0.88885498046875,
+              0.36420339345932007
+            ],
+            [
+              0.7561557292938232,
+              -0.03131607547402382,
+              -0.653641939163208
+            ]
+          ],
+          "6": [
+            [
+              -0.9469600319862366,
+              0.2629682719707489,
+              -0.1847008466720581
+            ],
+            [
+              0.3062177002429962,
+              0.5641167759895325,
+              -0.7668135166168213
+            ],
+            [
+              -0.09745479375123978,
+              -0.7827004194259644,
+              -0.6147215962409973
+            ]
+          ],
+          "7": [
+            [
+              -0.23271673917770386,
+              -0.8319297432899475,
+              -0.5037218928337097
+            ],
+            [
+              0.7877689599990845,
+              -0.464978963136673,
+              0.40399831533432007
+            ],
+            [
+              -0.570318341255188,
+              -0.3027993142604828,
+              0.7635768055915833
+            ]
+          ],
+          "8": [
+            [
+              0.767962634563446,
+              0.6152126789093018,
+              -0.1781761646270752
+            ],
+            [
+              0.6147100329399109,
+              -0.7860903143882751,
+              -0.0647583082318306
+            ],
+            [
+              -0.17990268766880035,
+              -0.05979471653699875,
+              -0.9818653464317322
+            ]
+          ],
+          "9": [
+            [
+              -0.621931791305542,
+              -0.7807841897010803,
+              0.05980697646737099
+            ],
+            [
+              0.5488064289093018,
+              -0.4890802502632141,
+              -0.677946925163269
+            ],
+            [
+              0.5585806369781494,
+              -0.3888143002986908,
+              0.7326739430427551
+            ]
+          ]
+        },
+        "rotation_seed": 2026,
+        "embed_3d": true
+      },
+      "seed": 7,
+      "rotation_scheme": "uniform",
+      "template_indices": [
+        3,
+        18,
+        61
+      ],
+      "labels": [
+        0,
+        3,
+        8
+      ],
+      "initial_state": [
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ],
+        [
+          -1.0,
+          1.0
+        ]
+      ],
+      "state_shape": [
+        3,
+        240,
+        2
+      ],
+      "observation_shape": [
+        3,
+        240,
+        3
+      ],
+      "gain_shape": [
+        3,
+        240,
+        3
+      ],
+      "fixed_plane_normals": [
+        [
+          0.4066583216190338,
+          0.9037878513336182,
+          -0.13340382277965546
+        ],
+        [
+          -0.970187246799469,
+          0.17815740406513214,
+          0.16430671513080597
+        ],
+        [
+          -0.1781761646270752,
+          -0.0647583082318306,
+          -0.9818653464317322
+        ]
+      ],
+      "max_plane_residual": 6.056058055037283e-08,
+      "canonical_states_identical_across_classes": true,
+      "thirds_rgb_states_observations_and_gains_exactly_equal": true,
+      "simulation_units_per_playback_second": 10.0,
+      "state_sha256": "b670ca145e6c086b52d0b24eca294328fde6088602932168152594ff3c2f0c39",
+      "observation_sha256": "8e79e339da0ce37320b99832f6a9446d8f5d6c91e9a983702834f349b084c48d",
+      "gain_sha256": "b1ea9fc694eac318e95b7121e0f0dcddbca42e2b19346608200548a990cbe809",
+      "state_min": [
+        -1.9692379236221313,
+        -0.24573713541030884
+      ],
+      "state_max": [
+        1.8505403995513916,
+        1.3937468528747559
+      ],
+      "observation_min": [
+        -0.5764688849449158,
+        -1.5192508697509766,
+        -1.46917724609375
+      ],
+      "observation_max": [
+        1.3070759773254395,
+        1.0807160139083862,
+        0.8336018323898315
+      ],
+      "gain_min": [
+        0.39196231961250305,
+        0.2365732043981552,
+        0.24023182690143585
+      ],
+      "gain_max": [
+        0.9454134702682495,
+        0.9173857569694519,
+        0.8729621171951294
+      ],
+      "gif_bytes": 10441270,
+      "gif_sha256": "ce447409cf72d15e7f1859ffbaa5d42530687648e450633d786554f64eed9211",
+      "plot_semantics": "Canonical 2D state at left; fixed rotated 3D observations and prescribed plane normals at right."
+    }
+  },
+  "schema_version": 2,
+  "source_semantics": "Each animation records its actual rendering source and API version; legacy media bytes are retained.",
+  "template_semantics": "The original template is MNIST test 61; new entries record their template indices, including three different classes for rotation examples.",
+  "observation_semantics": "Canonical states are separate from fixed normalized/rotated observations; gains illuminate static templates."
+}

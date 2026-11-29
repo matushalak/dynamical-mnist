@@ -1,0 +1,13 @@
+{
+  "checkpoints_verified": 15,
+  "matched_horizon_schedules": true,
+  "all_parameter_branches_updated": true,
+  "source_hashes_verified": true,
+  "previous_data_compared_tasks": [],
+  "reproduced_task": "lorenz",
+  "reproduced_models": {
+    "mlp": true,
+    "transformer": true,
+    "mamba": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "system": "lorenz",
+  "layout": "rgb",
+  "frames": 64,
+  "burn_in": 2000,
+  "class_rotations": "uniform",
+  "rotation_seed": 2026
+}

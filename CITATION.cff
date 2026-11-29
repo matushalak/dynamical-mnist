@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use dynamical-mnist in your research, please cite this software using the metadata below."
+type: software
+title: "dynamical-mnist: Static digits with dynamical intensity modulation"
+authors:
+  - family-names: "Halák"
+    given-names: "Matúš"
+    orcid: "https://orcid.org/0009-0001-0868-2232"
+version: "0.5.0"
+date-released: "2026-11-29"
+license: MIT
+abstract: >-
+  Reproducible MNIST sequences with fixed spatial templates and categorical
+  labels, driven by bounded dynamical intensity modulation. Includes configurable
+  image layouts, class-specific parameters and coordinate rotations, and native
+  NumPy, PyTorch, and JAX generation APIs.
+keywords:
+  - MNIST
+  - dynamical systems
+  - sequence datasets
+  - representation learning
+  - JAX
+  - PyTorch

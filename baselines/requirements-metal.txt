@@ -1,0 +1,7 @@
+# Tested isolated Apple-silicon environment, Python 3.12.
+# The package's normal [baselines] extra can instead use CPU JAX.
+numpy==2.2.6
+jax==0.4.38
+jaxlib==0.4.38
+jax-metal==0.1.1; sys_platform == 'darwin' and platform_machine == 'arm64'
+optax==0.2.4
